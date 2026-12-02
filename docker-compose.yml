@@ -1,0 +1,108 @@
+name: portfolio-cms
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: portfolio
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-portfolio}
+      POSTGRES_DB: portfolio
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/migrations/001_initial.sql:/docker-entrypoint-initdb.d/001_initial.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portfolio -d portfolio"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    networks:
+      - default
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "4000"
+      DATABASE_URL: postgresql://portfolio:${POSTGRES_PASSWORD:-portfolio}@db:5432/portfolio
+      JWT_SECRET: ${JWT_SECRET:-change-me}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-change-me-too}
+      OWNER_EMAIL: ${OWNER_EMAIL:-owner@portfolio.local}
+      OWNER_PASSWORD: ${OWNER_PASSWORD:-}
+      CORS_ORIGIN: ${CORS_ORIGIN:-https://web-portofolio-arieff.kece.in,https://cms-portofolio-arieff.kece.in}
+      R2_ACCOUNT_ID: ${R2_ACCOUNT_ID:-}
+      R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:-}
+      R2_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY:-}
+      R2_BUCKET: ${R2_BUCKET:-portfolio-media}
+      R2_PUBLIC_BASE_URL: ${R2_PUBLIC_BASE_URL:-https://api-portofolio-arieff.kece.in}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - default
+      - traefik
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=traefik
+      - traefik.http.routers.portofolio-arieff-api.rule=Host(`api-portofolio-arieff.kece.in`)
+      - traefik.http.routers.portofolio-arieff-api.entrypoints=websecure
+      - traefik.http.routers.portofolio-arieff-api.tls.certresolver=letsencrypt
+      - traefik.http.services.portofolio-arieff-api.loadbalancer.server.port=4000
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        API_PROXY_TARGET: http://api:4000
+    environment:
+      HOST: 0.0.0.0
+      PORT: "3000"
+      NUXT_PUBLIC_API_BASE: /api/v1
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - default
+      - traefik
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=traefik
+      - traefik.http.routers.portofolio-arieff-web.rule=Host(`web-portofolio-arieff.kece.in`)
+      - traefik.http.routers.portofolio-arieff-web.entrypoints=websecure
+      - traefik.http.routers.portofolio-arieff-web.tls.certresolver=letsencrypt
+      - traefik.http.services.portofolio-arieff-web.loadbalancer.server.port=3000
+
+  cms:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        API_PROXY_TARGET: http://api:4000
+    environment:
+      HOST: 0.0.0.0
+      PORT: "3000"
+      NUXT_PUBLIC_API_BASE: /api/v1
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - default
+      - traefik
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=traefik
+      - traefik.http.routers.portofolio-arieff-cms.rule=Host(`cms-portofolio-arieff.kece.in`)
+      - traefik.http.routers.portofolio-arieff-cms.entrypoints=websecure
+      - traefik.http.routers.portofolio-arieff-cms.tls.certresolver=letsencrypt
+      - traefik.http.services.portofolio-arieff-cms.loadbalancer.server.port=3000
+
+volumes:
+  pgdata:
+
+networks:
+  default:
+  traefik:
+    external: true

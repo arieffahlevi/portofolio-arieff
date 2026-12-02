@@ -1,0 +1,120 @@
+{
+  "site": {
+    "name": "Portofolio",
+    "title": "Portofolio"
+  },
+  "a11y": {
+    "skip": "Lewati ke konten",
+    "nav": "Utama",
+    "locale": "Bahasa"
+  },
+  "nav": {
+    "home": "Beranda",
+    "work": "Karya",
+    "about": "Tentang",
+    "contact": "Kontak",
+    "portfolio": "Portofolio"
+  },
+  "hero": {
+    "tag1": "Identitas",
+    "tag2": "Antarmuka",
+    "tag3": "Cerita",
+    "lead": "Tempat karya yang sudah tayang. Setiap proyek punya halamannya sendiri.",
+    "cta": "Lihat karya"
+  },
+  "work": {
+    "kicker": "Karya pilihan",
+    "title": "Karya pilihan",
+    "emptyTitle": "Belum ada karya tayang",
+    "emptyBody": "Kalau ada proyek berstatus tayang, kartunya akan menumpuk di sini.",
+    "open": "Buka cerita",
+    "fig": "Gambar",
+    "loading": "Memuat karya…",
+    "error": "Karya tidak bisa dimuat.",
+    "retry": "Coba lagi",
+    "cover": "Sampul"
+  },
+  "manifesto": {
+    "label": "Nada",
+    "l1": "Yang tayang, yang terlihat.",
+    "l2": "Satu halaman, satu cerita.",
+    "l3": "Indonesia dulu. Inggris satu ketukan kemudian.",
+    "l4": "Gelap, luas, tetap terbaca."
+  },
+  "guide": {
+    "kicker": "Di situs ini",
+    "title": "Tiga hal yang bisa dilakukan",
+    "i1t": "Karya",
+    "i1b": "Kartu menumpuk. Satu kartu untuk setiap proyek yang sudah tayang.",
+    "i2t": "Bahasa",
+    "i2b": "Bahasa Indonesia adalah bawaan. Bahasa Inggris ada di jalur /en.",
+    "i3t": "Pesan",
+    "i3b": "Formulir kontak menyimpan nama, surel, dan pesan untuk pemilik situs."
+  },
+  "about": {
+    "kicker": "Tentang",
+    "empty": "Profil belum diisi. Nama dan bio muncul di sini setelah disimpan.",
+    "failed": "Profil tidak bisa dimuat."
+  },
+  "contact": {
+    "kicker": "Kontak",
+    "title": "Giliran berikutnya",
+    "lead": "Tulis siapa Anda dan apa yang ingin dibicarakan.",
+    "name": "Nama",
+    "email": "Surel",
+    "message": "Pesan",
+    "send": "Kirim pesan",
+    "sending": "Mengirim…",
+    "required": "Isi bagian ini.",
+    "emailInvalid": "Masukkan surel yang benar.",
+    "error": "Pesan belum terkirim. Coba lagi sebentar lagi.",
+    "success": "Pesan sudah masuk.",
+    "copied": "Surel tersalin."
+  },
+  "footer": {
+    "top": "Kembali ke atas",
+    "localTime": "Waktu lokal"
+  },
+  "detail": {
+    "back": "Semua karya",
+    "missing": "Karya ini tidak ada, atau belum tayang."
+  },
+  "error": {
+    "title": "Halaman tidak ditemukan",
+    "body": "Tautan ini tidak membuka halaman.",
+    "home": "Ke beranda"
+  },
+  "inbox": {
+    "kicker": "Pesan masuk",
+    "title": "Kontak yang masuk",
+    "lead": "Pesan yang berhasil terkirim. Ubah nama, surel, atau isi pesannya.",
+    "empty": "Belum ada pesan.",
+    "count": "{total} pesan",
+    "loadError": "Daftar tidak bisa dimuat.",
+    "saveError": "Perubahan belum tersimpan.",
+    "saved": "Perubahan tersimpan.",
+    "edit": "Ubah",
+    "save": "Simpan",
+    "cancel": "Batal",
+    "saving": "Menyimpan…",
+    "prev": "Sebelumnya",
+    "next": "Berikutnya",
+    "page": "Halaman {page} dari {total}",
+    "paging": "Halaman daftar",
+    "loginTitle": "Masuk untuk melihat pesan",
+    "loginLead": "Hanya pemilik yang bisa membuka dan mengubah pesan masuk.",
+    "loginError": "Surel atau kata sandi salah.",
+    "password": "Kata sandi",
+    "logout": "Keluar",
+    "unread": "Belum dibaca",
+    "read": "Sudah dibaca",
+    "retry": "Coba lagi",
+    "signingIn": "Memeriksa…"
+  },
+  "admin": {
+    "login": "Masuk"
+  },
+  "common": {
+    "loading": "Memuat..."
+  }
+}

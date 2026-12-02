@@ -1,0 +1,120 @@
+{
+  "site": {
+    "name": "Portfolio",
+    "title": "Portfolio"
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "nav": "Main",
+    "locale": "Language"
+  },
+  "nav": {
+    "home": "Home",
+    "work": "Work",
+    "about": "About",
+    "contact": "Contact",
+    "portfolio": "Portfolio"
+  },
+  "hero": {
+    "tag1": "Identity",
+    "tag2": "Interface",
+    "tag3": "Story",
+    "lead": "A home for work that is already public. Each project has its own page.",
+    "cta": "See the work"
+  },
+  "work": {
+    "kicker": "Selected work",
+    "title": "Selected work",
+    "emptyTitle": "No public work yet",
+    "emptyBody": "When a project is published, its card stacks here.",
+    "open": "Open the story",
+    "fig": "Figure",
+    "loading": "Loading work…",
+    "error": "The work could not be loaded.",
+    "retry": "Try again",
+    "cover": "Cover"
+  },
+  "manifesto": {
+    "label": "Tone",
+    "l1": "What is public is what you see.",
+    "l2": "One page, one story.",
+    "l3": "Indonesian first. English one beat later.",
+    "l4": "Dark, wide, and still readable."
+  },
+  "guide": {
+    "kicker": "On this site",
+    "title": "Three things you can do",
+    "i1t": "Work",
+    "i1b": "Cards stack. One card for each project that is public.",
+    "i2t": "Language",
+    "i2b": "Indonesian is the default. English lives at /en.",
+    "i3t": "Message",
+    "i3b": "The contact form stores a name, email, and message for the site owner."
+  },
+  "about": {
+    "kicker": "About",
+    "empty": "No profile yet. A name and bio show up here after they are saved.",
+    "failed": "The profile could not be loaded."
+  },
+  "contact": {
+    "kicker": "Contact",
+    "title": "Your turn",
+    "lead": "Say who you are and what you want to talk about.",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send message",
+    "sending": "Sending…",
+    "required": "Fill this in.",
+    "emailInvalid": "Enter a valid email.",
+    "error": "The message was not sent. Try again in a moment.",
+    "success": "The message is in.",
+    "copied": "Email copied."
+  },
+  "footer": {
+    "top": "Back to top",
+    "localTime": "Local time"
+  },
+  "detail": {
+    "back": "All work",
+    "missing": "This project is not here, or it is not public yet."
+  },
+  "error": {
+    "title": "Page not found",
+    "body": "This link does not open a page.",
+    "home": "Back home"
+  },
+  "inbox": {
+    "kicker": "Inbox",
+    "title": "Submitted contacts",
+    "lead": "Messages that were sent. Change the name, email, or the message.",
+    "empty": "No messages yet.",
+    "count": "Total {total}",
+    "loadError": "The list could not be loaded.",
+    "saveError": "The change was not saved.",
+    "saved": "Change saved.",
+    "edit": "Edit",
+    "save": "Save",
+    "cancel": "Cancel",
+    "saving": "Saving…",
+    "prev": "Previous",
+    "next": "Next",
+    "page": "Page {page} of {total}",
+    "paging": "List pages",
+    "loginTitle": "Sign in to read messages",
+    "loginLead": "Only the owner can open and edit incoming messages.",
+    "loginError": "Email or password is wrong.",
+    "password": "Password",
+    "logout": "Log out",
+    "unread": "Unread",
+    "read": "Read",
+    "retry": "Try again",
+    "signingIn": "Checking…"
+  },
+  "admin": {
+    "login": "Login"
+  },
+  "common": {
+    "loading": "Loading..."
+  }
+}

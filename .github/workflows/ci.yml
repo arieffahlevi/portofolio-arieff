@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_call:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Lint
+        run: |
+          if [ -f apps/web/eslint.config.js ] || [ -f apps/web/eslint.config.mjs ] || [ -f apps/web/.eslintrc.json ] || [ -f apps/web/.eslintrc.cjs ]; then
+            npm run lint -w apps/web
+          else
+            echo "No eslint config in apps/web; lint skipped"
+          fi
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Validate Compose
+        env:
+          POSTGRES_PASSWORD: ci-dummy
+          JWT_SECRET: ci-dummy
+          JWT_REFRESH_SECRET: ci-dummy
+          OWNER_PASSWORD: ci-dummy
+          CORS_ORIGIN: https://web-portofolio-arieff.kece.in,https://cms-portofolio-arieff.kece.in
+        run: docker compose config --quiet
+
+      - name: Compose guardrails
+        run: |
+          set -euo pipefail
+          file=docker-compose.yml
+          fail=0
+          if grep -nE '^[[:space:]]*ports:' "$file"; then
+            echo "forbidden: host ports"
+            fail=1
+          fi
+          if grep -nE 'container_name:' "$file"; then
+            echo "forbidden: container_name"
+            fail=1
+          fi
+          if grep -nE 'privileged:[[:space:]]*true' "$file"; then
+            echo "forbidden: privileged"
+            fail=1
+          fi
+          if grep -nE 'network_mode:[[:space:]]*host' "$file"; then
+            echo "forbidden: network_mode host"
+            fail=1
+          fi
+          if grep -nE '/var/run/docker\.sock' "$file"; then
+            echo "forbidden: docker socket mount"
+            fail=1
+          fi
+          exit "$fail"
