@@ -1,3 +1,9 @@
+declare module 'nuxt/schema' {
+  interface RouteRuleConfigExtensions {
+    proxy?: string | { to: string };
+  }
+}
+
 const apiProxy = process.env.API_PROXY_TARGET || 'http://127.0.0.1:4000';
 
 export default defineNuxtConfig({

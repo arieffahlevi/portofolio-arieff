@@ -6,10 +6,12 @@ const route = useRoute()
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const { public: { apiBase } } = useRuntimeConfig()
+const slug = computed(() => String(route.params.slug))
 
 const { data, pending, error } = await useAsyncData(
-  () => `work-${String(route.params.slug)}`,
-  () => $fetch<{ data: WorkItem }>(`${apiBase}/portfolio/${route.params.slug}`),
+  `work-${slug.value}`,
+  () => $fetch<{ data: WorkItem }>(`${apiBase}/portfolio/${slug.value}`),
+  { watch: [slug] },
 )
 
 const item = computed(() => data.value?.data ?? null)
